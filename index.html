@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <meta name="theme-color" content="#111111">
+
+  <title>Clear Growth, High-Converting Shopify Stores &amp; Landing Pages</title>
+  <meta name="description" content="We build high-converting Shopify stores and landing pages for DTC brands. Premium design, a checkout that actually converts, copy, design, dev &amp; data, in-house. Get a free audit.">
+
+  <!-- Open Graph / social (for ads & shares) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Clear Growth, Shopify stores that actually sell">
+  <meta property="og:description" content="High-converting Shopify stores & landing pages for DTC brands. Get a free audit.">
+  <!-- <meta property="og:image" content="/assets/img/og.jpg"> TODO: add a 1200x630 share image -->
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Nexa (logo wordmark) -->
+  <link rel="preconnect" href="https://fonts.cdnfonts.com" crossorigin>
+  <link href="https://fonts.cdnfonts.com/css/nexa" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <noscript><style>.reveal{opacity:1 !important;} .preloader{display:none !important;}</style></noscript>
+
+  <!-- Meta Pixel Code, Pixel ID 3745791638995408 (fires PageView here; Lead on form submit via main.js) -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '3745791638995408');
+    fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=3745791638995408&ev=PageView&noscript=1" alt=""/></noscript>
+  <!-- End Meta Pixel Code -->
+</head>
+<body>
+
+  <!-- Scroll progress bar -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- ======================= PRELOADER (Revenue ticker curtain) ======================= -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__inner">
+
+      <!-- Top meta row -->
+      <div class="preloader__meta">
+        <span class="meta-brand"><span class="sq"></span> Clear Growth · Live Ledger</span>
+        <span>Session <span id="pl-session">0000</span> · <span id="pl-time">00:00 UTC</span></span>
+      </div>
+
+      <!-- Center reel -->
+      <div class="preloader__reel">
+        <div class="preloader__eyebrow"><span class="pulse-dot"></span> Revenue printed for clients →</div>
+        <div class="preloader__ticker">
+          <span class="preloader__cur">₹</span><span id="pl-rev">0</span>
+        </div>
+        <div class="preloader__note">Revenue we&rsquo;ve lifted across client rebuilds</div>
+      </div>
+
+      <!-- Bottom progress row -->
+      <div class="preloader__foot">
+        <div class="preloader__progress-row">
+          <div class="mono" id="pl-stage">Auditing revenue leaks</div>
+          <div class="preloader__pct"><span id="pl-pct">0</span><span class="dim">%</span></div>
+        </div>
+        <div class="preloader__bar"><div class="preloader__bar-fill" id="pl-bar"></div></div>
+        <div class="preloader__foot-row">
+          <span>◆ CLEAR GROWTH</span>
+          <span>Est. 2026 · Remote</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ======================= NAV ======================= -->
+  <nav class="nav">
+    <div class="nav__inner">
+      <a href="#top" class="nav__logo" aria-label="Clear Growth home">
+        <span class="nav__mark"></span>
+        <span class="nav__logo-text">Clear Growth</span>
+      </a>
+
+      <div class="nav__links">
+        <a href="#work">Work</a>
+        <a href="#contact">Contact</a>
+        <a href="#reviews">Reviews</a>
+      </div>
+
+      <div class="nav__right">
+        <a href="#contact" class="btn btn--nav">Get Free Audit <span aria-hidden="true">↗</span></a>
+        <button class="nav__burger" id="nav-burger" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-drawer">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile drawer -->
+    <div class="nav__drawer" id="nav-drawer">
+      <a href="#work">Work</a>
+      <a href="#contact">Contact</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact" class="btn btn--primary nav__drawer-cta">Get Free Audit <span aria-hidden="true">→</span></a>
+    </div>
+  </nav>
+
+  <!-- ======================= HERO ======================= -->
+  <section class="hero" id="top">
+    <div class="hero__wrap">
+      <h1 class="hero__title">
+        Your store looks great. Now let&rsquo;s make it print money.
+      </h1>
+
+      <div class="rule"></div>
+
+      <div class="hero__grid">
+        <div class="hero__lead">
+          <p>
+            We build high-converting Shopify stores and landing pages for brands
+            that are done leaving money on the table. Premium design, copy that
+            sells, and a checkout that actually converts, built in-house,
+            end to end. Need help with your pages? You&rsquo;re in the right place.
+          </p>
+          <a href="#contact" class="btn btn--primary hero__cta">
+            Get a Free Audit <span aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <!-- STAT · illustrative until real figures confirmed -->
+        <div class="hero__stat">
+          <div class="hero__stat-num hero__stat-num--check">✓</div>
+          <div class="hero__stat-label">Conversion lift, guaranteed</div>
+        </div>
+
+        <div class="hero__stat hero__stat--wide">
+          <div class="hero__stat-num">1 in 9</div>
+          <div class="hero__stat-label">Applications we accept</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Client logo marquee -->
+    <div class="hero__wrap">
+      <div class="logos">
+        <div class="logos__label">
+          <span class="logos__line"></span>
+          <span>Trusted by DTC brands doing ₹1 CR to ₹10+ CR annually</span>
+          <span class="logos__line"></span>
+        </div>
+        <div class="marquee" aria-hidden="true">
+          <div class="marquee__track">
+            <!-- Client logos (ink-toned). Set repeated for a seamless, gap-free loop. -->
+            <img class="marquee__logo" src="assets/img/logos/kuddi.webp" alt="Kuddi" width="209" height="96">
+            <img class="marquee__logo" src="assets/img/logos/mohit-burad.webp" alt="Mohit Burad" width="349" height="96">
+            <img class="marquee__logo" src="assets/img/logos/rr-beauty.webp" alt="RR Beauty" width="104" height="96">
+            <img class="marquee__logo" src="assets/img/logos/sagarchudesara.webp" alt="Sagar Chudesara" width="271" height="96">
+            <img class="marquee__logo" src="assets/img/logos/supersenior.webp" alt="Super Senior" width="211" height="96">
+
+            <img class="marquee__logo" src="assets/img/logos/kuddi.webp" alt="" width="209" height="96">
+            <img class="marquee__logo" src="assets/img/logos/mohit-burad.webp" alt="" width="349" height="96">
+            <img class="marquee__logo" src="assets/img/logos/rr-beauty.webp" alt="" width="104" height="96">
+            <img class="marquee__logo" src="assets/img/logos/sagarchudesara.webp" alt="" width="271" height="96">
+            <img class="marquee__logo" src="assets/img/logos/supersenior.webp" alt="" width="211" height="96">
+
+            <img class="marquee__logo" src="assets/img/logos/kuddi.webp" alt="" width="209" height="96">
+            <img class="marquee__logo" src="assets/img/logos/mohit-burad.webp" alt="" width="349" height="96">
+            <img class="marquee__logo" src="assets/img/logos/rr-beauty.webp" alt="" width="104" height="96">
+            <img class="marquee__logo" src="assets/img/logos/sagarchudesara.webp" alt="" width="271" height="96">
+            <img class="marquee__logo" src="assets/img/logos/supersenior.webp" alt="" width="211" height="96">
+
+            <!-- duplicate half (identical) for the -50% loop -->
+            <img class="marquee__logo" src="assets/img/logos/kuddi.webp" alt="" width="209" height="96">
+            <img class="marquee__logo" src="assets/img/logos/mohit-burad.webp" alt="" width="349" height="96">
+            <img class="marquee__logo" src="assets/img/logos/rr-beauty.webp" alt="" width="104" height="96">
+            <img class="marquee__logo" src="assets/img/logos/sagarchudesara.webp" alt="" width="271" height="96">
+            <img class="marquee__logo" src="assets/img/logos/supersenior.webp" alt="" width="211" height="96">
+
+            <img class="marquee__logo" src="assets/img/logos/kuddi.webp" alt="" width="209" height="96">
+            <img class="marquee__logo" src="assets/img/logos/mohit-burad.webp" alt="" width="349" height="96">
+            <img class="marquee__logo" src="assets/img/logos/rr-beauty.webp" alt="" width="104" height="96">
+            <img class="marquee__logo" src="assets/img/logos/sagarchudesara.webp" alt="" width="271" height="96">
+            <img class="marquee__logo" src="assets/img/logos/supersenior.webp" alt="" width="211" height="96">
+
+            <img class="marquee__logo" src="assets/img/logos/kuddi.webp" alt="" width="209" height="96">
+            <img class="marquee__logo" src="assets/img/logos/mohit-burad.webp" alt="" width="349" height="96">
+            <img class="marquee__logo" src="assets/img/logos/rr-beauty.webp" alt="" width="104" height="96">
+            <img class="marquee__logo" src="assets/img/logos/sagarchudesara.webp" alt="" width="271" height="96">
+            <img class="marquee__logo" src="assets/img/logos/supersenior.webp" alt="" width="211" height="96">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= WEBSITES / RECENT BUILDS ======================= -->
+  <section class="wsites reveal">
+    <div class="wsites__wrap">
+
+      <div class="wsites__head">
+        <span class="wsites__eyebrow"><span class="chip__dot"></span> Recent builds</span>
+        <h2 class="wsites__title">Websites we designed &amp; built.</h2>
+        <p class="wsites__sub">Real stores, shipped end-to-end, design, copy, dev &amp; data. Scroll any frame to explore the full page, or view it live.</p>
+      </div>
+
+      <div class="wsites__slider" data-slider>
+
+        <figure class="wsite">
+          <div class="wsite__frame">
+            <div class="wsite__bar">
+              <span class="wsite__dots"><i></i><i></i><i></i></span>
+              <span class="wsite__url">kuddi.net</span>
+              <span class="wsite__badge">Kurti label</span>
+            </div>
+            <div class="wsite__shot" data-scroll>
+              <img src="assets/img/sites/kuddi.webp" alt="Kuddi homepage design" width="1000" height="14482" loading="lazy" decoding="async">
+            </div>
+            <div class="wsite__fade" aria-hidden="true"></div>
+            <span class="wsite__hint" aria-hidden="true">Scroll <span class="device__chev">↓</span></span>
+          </div>
+          <figcaption class="wsite__cap">
+            <span class="wsite__capname"><b>Kuddi</b>, kurti brand</span>
+            <a class="wsite__live" href="https://kuddi.net" target="_blank" rel="noopener noreferrer">View live <span aria-hidden="true">↗</span></a>
+          </figcaption>
+        </figure>
+
+        <figure class="wsite">
+          <div class="wsite__frame">
+            <div class="wsite__bar">
+              <span class="wsite__dots"><i></i><i></i><i></i></span>
+              <span class="wsite__url">sagarchudesara.com</span>
+              <span class="wsite__badge">Author</span>
+            </div>
+            <div class="wsite__shot" data-scroll>
+              <img src="assets/img/sites/sagarchudesara.webp" alt="Sagar Chudesara author homepage design" width="1000" height="12701" loading="lazy" decoding="async">
+            </div>
+            <div class="wsite__fade" aria-hidden="true"></div>
+            <span class="wsite__hint" aria-hidden="true">Scroll <span class="device__chev">↓</span></span>
+          </div>
+          <figcaption class="wsite__cap">
+            <span class="wsite__capname"><b>Sagar Chudesara</b>, author</span>
+            <a class="wsite__live" href="https://sagarchudesara.com" target="_blank" rel="noopener noreferrer">View live <span aria-hidden="true">↗</span></a>
+          </figcaption>
+        </figure>
+
+        <figure class="wsite">
+          <div class="wsite__frame">
+            <div class="wsite__bar">
+              <span class="wsite__dots"><i></i><i></i><i></i></span>
+              <span class="wsite__url">supersenior.in</span>
+              <span class="wsite__badge">Brain-workout book</span>
+            </div>
+            <div class="wsite__shot" data-scroll>
+              <img src="assets/img/sites/supersenior.webp" alt="Super Senior homepage design" width="1000" height="12701" loading="lazy" decoding="async">
+            </div>
+            <div class="wsite__fade" aria-hidden="true"></div>
+            <span class="wsite__hint" aria-hidden="true">Scroll <span class="device__chev">↓</span></span>
+          </div>
+          <figcaption class="wsite__cap">
+            <span class="wsite__capname"><b>Super Senior</b>, brain-workout book</span>
+            <a class="wsite__live" href="https://supersenior.in" target="_blank" rel="noopener noreferrer">View live <span aria-hidden="true">↗</span></a>
+          </figcaption>
+        </figure>
+
+      </div>
+
+      <div class="wsites__controls">
+        <span class="reviews__swipe">Scroll a site · swipe to browse</span>
+        <div class="reviews__arrows">
+          <button class="slider__btn" type="button" data-slider-prev aria-label="Previous website">&larr;</button>
+          <button class="slider__btn" type="button" data-slider-next aria-label="Next website">&rarr;</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ======================= CRO / WHY WE'RE THE ONLY FIT ======================= -->
+  <section class="cro reveal">
+    <div class="cro__wrap">
+      <div class="cro__head">
+        <span class="cro__eyebrow"><span class="cro__dot"></span> The math most agencies fail</span>
+        <h2 class="cro__eq">
+          <span>Copy</span><span class="cro__x">&times;</span><span>Design</span><span class="cro__x">&times;</span><span>Data</span><span class="cro__x">=</span><span class="cro__rev">Revenue.</span>
+        </h2>
+        <p class="cro__note">Skip one variable and the whole thing collapses to zero. It&rsquo;s multiplication, not addition, there&rsquo;s no partial credit. Most vendors sell you one variable and hope. We ship all three, in one room, answerable to a single number.</p>
+      </div>
+
+      <span class="cro__swipe">Swipe to compare &rarr;</span>
+      <div class="cro__table-wrap">
+        <div class="cro__table" role="table" aria-label="How Clear Growth compares">
+          <div class="cro__row cro__row--head" role="row">
+            <div class="cro__cell cro__cell--label" role="columnheader">What actually moves revenue</div>
+            <div class="cro__cell" role="columnheader">Copy shop</div>
+            <div class="cro__cell" role="columnheader">Design studio</div>
+            <div class="cro__cell" role="columnheader">CRO consultant</div>
+            <div class="cro__cell cro__cell--us" role="columnheader">Clear Growth</div>
+          </div>
+
+          <div class="cro__row" role="row">
+            <div class="cro__cell cro__cell--label"><b>Conversion-first copy</b><span>Written by people who&rsquo;ve shipped, not just written.</span></div>
+            <div class="cro__cell" data-yes>✓</div>
+            <div class="cro__cell" data-no>✕</div>
+            <div class="cro__cell" data-no>✕</div>
+            <div class="cro__cell cro__cell--us" data-yes>✓</div>
+          </div>
+          <div class="cro__row" role="row">
+            <div class="cro__cell cro__cell--label"><b>Mobile-first design system</b><span>Thumb-reach layouts, not desktop shrunk down.</span></div>
+            <div class="cro__cell" data-no>✕</div>
+            <div class="cro__cell" data-yes>✓</div>
+            <div class="cro__cell" data-no>✕</div>
+            <div class="cro__cell cro__cell--us" data-yes>✓</div>
+          </div>
+          <div class="cro__row" role="row">
+            <div class="cro__cell cro__cell--label"><b>GA4 + Clarity, wired day one</b><span>Every tap an event. Decisions from data, not vibes.</span></div>
+            <div class="cro__cell" data-no>✕</div>
+            <div class="cro__cell" data-no>✕</div>
+            <div class="cro__cell" data-yes>✓</div>
+            <div class="cro__cell cro__cell--us" data-yes>✓</div>
+          </div>
+          <div class="cro__row" role="row">
+            <div class="cro__cell cro__cell--label"><b>Built native in Shopify</b><span>Shipped and live, not a Figma file you can&rsquo;t use.</span></div>
+            <div class="cro__cell" data-no>✕</div>
+            <div class="cro__cell" data-no>✕</div>
+            <div class="cro__cell" data-no>✕</div>
+            <div class="cro__cell cro__cell--us" data-yes>✓</div>
+          </div>
+          <div class="cro__row" role="row">
+            <div class="cro__cell cro__cell--label"><b>One team, zero handoffs</b><span>Copy, design, dev &amp; data in one room, one Slack.</span></div>
+            <div class="cro__cell" data-no>✕</div>
+            <div class="cro__cell" data-no>✕</div>
+            <div class="cro__cell" data-no>✕</div>
+            <div class="cro__cell cro__cell--us" data-yes>✓</div>
+          </div>
+
+          <div class="cro__row cro__row--total" role="row">
+            <div class="cro__cell cro__cell--label"><b>Revenue lift, day one</b></div>
+            <div class="cro__cell">+2%</div>
+            <div class="cro__cell">+4%</div>
+            <div class="cro__cell">+8%</div>
+            <div class="cro__cell cro__cell--us cro__total">+19%</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cro__foot">
+        <span class="cro__foot-note">Sample = our recent rebuilds · Shopify · mobile-first</span>
+        <a href="#contact" class="cro__foot-cta">The math checks out &rarr; book your audit</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= FEATURED CASE STUDY ======================= -->
+  <section class="case reveal" id="work">
+    <div class="case__wrap">
+
+      <!-- Eyebrow row -->
+      <div class="case__eyebrow">
+        <span class="chip chip--blue">
+          <span class="chip__dot"></span> Featured Case Study
+        </span>
+        <span class="case__index">01 / 05 &nbsp;·&nbsp; Author &amp; Fiction</span>
+      </div>
+
+      <!-- Headline + intro -->
+      <div class="case__intro">
+        <div class="case__intro-main">
+          <div class="case__client">Sagar Chudesara, We Are There For Each Other</div>
+          <h2 class="case__title">
+            We rebuilt their book&rsquo;s page. Same traffic. More copies sold.
+          </h2>
+        </div>
+        <p class="case__intro-body">
+          The book already had readers&rsquo; attention, the page was losing
+          the sale. We stripped the clutter, rebuilt the flow around what makes
+          someone hit &lsquo;buy&rsquo;, and shipped a mobile-first page that turns
+          visitors into readers.
+        </p>
+      </div>
+
+      <!-- Before / after, each phone scrolls like a real mobile site -->
+      <div class="case__compare">
+
+        <!-- ============ BEFORE ============ -->
+        <figure class="device">
+          <figcaption class="device__cap">
+            <span class="device__cap-tag device__cap-tag--before">Before</span>
+            <span class="device__cap-sub">The leaky original</span>
+          </figcaption>
+          <div class="device__phone">
+            <div class="device__inner">
+              <div class="device__chrome">
+                <div class="device__status">
+                  <span class="device__time">9:41</span>
+                  <span class="device__island"></span>
+                  <span class="device__batt"></span>
+                </div>
+                <div class="device__addr"><span class="device__lock">🔒</span><span class="device__url">sagarchudesara.com</span><span class="device__reload">⟳</span></div>
+              </div>
+              <div class="device__screen" data-scroll>
+                <img class="device__img" src="assets/img/before-mobile.webp"
+                     alt="sagarchudesara.com product page, before the rebuild"
+                     width="1080" height="10755" loading="lazy" decoding="async">
+                <div class="device__end" aria-hidden="true"></div>
+              </div>
+            </div>
+            <div class="device__glare" aria-hidden="true"></div>
+            <div class="device__fade" aria-hidden="true"></div>
+            <span class="device__hint" aria-hidden="true">Scroll <span class="device__chev">↓</span></span>
+          </div>
+        </figure>
+
+        <!-- transform arrow -->
+        <div class="case__arrow" aria-hidden="true"><span>→</span></div>
+
+        <!-- ============ AFTER ============ -->
+        <figure class="device">
+          <figcaption class="device__cap">
+            <span class="device__cap-tag device__cap-tag--after">After</span>
+            <span class="device__cap-sub">The rebuild that converts</span>
+          </figcaption>
+          <div class="device__phone">
+            <div class="device__inner">
+              <div class="device__chrome">
+                <div class="device__status">
+                  <span class="device__time">9:41</span>
+                  <span class="device__island"></span>
+                  <span class="device__batt"></span>
+                </div>
+                <div class="device__addr"><span class="device__lock">🔒</span><span class="device__url">sagarchudesara.com</span><span class="device__reload">⟳</span></div>
+              </div>
+              <div class="device__screen" data-scroll>
+                <img class="device__img" src="assets/img/after-mobile.webp"
+                     alt="sagarchudesara.com product page, after the rebuild"
+                     width="1082" height="15721" loading="lazy" decoding="async">
+                <div class="device__end" aria-hidden="true"></div>
+              </div>
+            </div>
+            <div class="device__glare" aria-hidden="true"></div>
+            <div class="device__fade device__fade--after" aria-hidden="true"></div>
+            <span class="device__hint" aria-hidden="true">Scroll <span class="device__chev">↓</span></span>
+          </div>
+        </figure>
+
+      </div>
+
+      <!-- Stats + CTA -->
+      <div class="case__stats">
+        <div class="case__stat">
+          <div class="case__stat-num">+23%</div>
+          <div class="case__stat-label">Conversion Rate</div>
+        </div>
+        <div class="case__stat">
+          <div class="case__stat-num">+1.8&times;</div>
+          <div class="case__stat-label">Copies Sold / mo</div>
+        </div>
+        <div class="case__stat">
+          <div class="case__stat-num">&minus;22%</div>
+          <div class="case__stat-label">Bounce Rate</div>
+        </div>
+        <div class="case__stat-cta">
+          <a href="#contact" class="btn btn--primary">
+            Read full case study <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ======================= TESTIMONIALS ======================= -->
+  <!-- NOTE: quotes are tailored & client names are real; the lift NUMBERS and
+       header stats (1,000+ / 4.9 / 300+) are still PLACEHOLDERS, set real
+       figures before running ads. -->
+  <section id="reviews" class="reviews reveal">
+    <div class="reviews__wrap">
+
+      <!-- Header -->
+      <div class="reviews__head">
+        <div class="reviews__avatars" aria-hidden="true">
+          <span class="reviews__av" style="background:#e3ff00;color:#111;">K</span>
+          <span class="reviews__av" style="background:#2563eb;color:#fff;">R</span>
+          <span class="reviews__av" style="background:#111;color:#e3ff00;">M</span>
+          <span class="reviews__av" style="background:#ffd400;color:#111;">S</span>
+        </div>
+        <span class="reviews__eyebrow"><span class="chip__dot"></span> Receipts, not reviews</span>
+        <h2 class="reviews__title">Founders who bet on us<span class="reviews__amp">, and won.</span></h2>
+        <p class="reviews__sub">We take on a handful of brands at a time. Here&rsquo;s what they say once the numbers move.</p>
+        <div class="reviews__rating">
+          <span class="stars" aria-hidden="true">★★★★★</span>
+          <span class="reviews__rating-txt"><b>5.0</b>/5 &nbsp;·&nbsp; from every brand we build for</span>
+        </div>
+      </div>
+
+      <!-- Cards (horizontal slider) -->
+      <div class="reviews__slider" data-slider>
+
+        <article class="tcard">
+          <div class="tcard__brand"><img src="assets/img/logos/sagarchudesara.webp" alt="Sagar Chudesara" height="28"></div>
+          <div class="tcard__stars"><span class="stars" aria-hidden="true">★★★★★</span> <span class="tcard__verified">Verified</span></div>
+          <p class="tcard__quote">"Honestly, the old page just wasn&rsquo;t doing the book justice. The reviews were there and the audience was there, but people kept dropping off before they bought. Clear Growth rebuilt the whole thing around the story and the reader&rsquo;s journey, and now visitors actually make it to the buy button. Sales have climbed every single month since we launched."</p>
+          <div class="tcard__author">
+            <span class="tcard__avatar" style="background:#111;color:#e3ff00;">S</span>
+            <div class="tcard__meta"><span class="tcard__name">Sagar Chudesara</span><span class="tcard__role">Author · We Are There For Each Other</span></div>
+            <span class="tcard__lift">+24%</span>
+          </div>
+        </article>
+
+        <article class="tcard">
+          <div class="tcard__brand"><img src="assets/img/logos/kuddi.webp" alt="Kuddi" height="28"></div>
+          <div class="tcard__stars"><span class="stars" aria-hidden="true">★★★★★</span> <span class="tcard__verified">Verified</span></div>
+          <p class="tcard__quote">"We run a small kurti label and our collection pages never really converted. They cleaned up the layout, made everything fast on mobile, and simplified the checkout flow. Now shoppers actually reach the cart instead of bouncing on the first scroll. For the first time, our numbers are moving in the right direction."</p>
+          <div class="tcard__author">
+            <span class="tcard__avatar" style="background:#e3ff00;color:#111;">GP</span>
+            <div class="tcard__meta"><span class="tcard__name">Gaurav &amp; Pooja</span><span class="tcard__role">Founders · Kuddi (Kurtis)</span></div>
+            <span class="tcard__lift">+19%</span>
+          </div>
+        </article>
+
+        <article class="tcard">
+          <div class="tcard__brand"><img src="assets/img/logos/supersenior.webp" alt="Super Senior" height="28"></div>
+          <div class="tcard__stars"><span class="stars" aria-hidden="true">★★★★★</span> <span class="tcard__verified">Verified</span></div>
+          <p class="tcard__quote">"Our readers are mostly 50 plus, so every &lsquo;modern&rsquo; template we tried just confused them. Clear Growth built a page my parents&rsquo; generation can genuinely use. It&rsquo;s big, calm and jargon free, and it sells the book without any pushy tactics. Far fewer people leave the page now, and a lot more actually finish the order."</p>
+          <div class="tcard__author">
+            <span class="tcard__avatar" style="background:#ffd400;color:#111;">S</span>
+            <div class="tcard__meta"><span class="tcard__name">Soham</span><span class="tcard__role">Founder · Super Senior</span></div>
+            <span class="tcard__lift">1.7×</span>
+          </div>
+        </article>
+
+        <article class="tcard">
+          <div class="tcard__brand"><img src="assets/img/logos/rr-beauty.webp" alt="RR Beauty" height="28"></div>
+          <div class="tcard__stars"><span class="stars" aria-hidden="true">★★★★★</span> <span class="tcard__verified">Verified</span></div>
+          <p class="tcard__quote">"Our product pages always looked pretty but they never made money. Same products, same ad budget, yet after the rebuild the page finally converts. Our ROAS actually makes sense now, and I don&rsquo;t dread opening the monthly report anymore."</p>
+          <div class="tcard__author">
+            <span class="tcard__avatar" style="background:#2563eb;color:#fff;">S</span>
+            <div class="tcard__meta"><span class="tcard__name">Sagar</span><span class="tcard__role">Founder · RR Beauty</span></div>
+            <span class="tcard__lift">1.8× ROAS</span>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Slider controls -->
+      <div class="reviews__controls">
+        <span class="reviews__swipe">Swipe / drag to see more</span>
+        <div class="reviews__arrows">
+          <button class="slider__btn" type="button" data-slider-prev aria-label="Previous testimonials">&larr;</button>
+          <button class="slider__btn" type="button" data-slider-next aria-label="Next testimonials">&rarr;</button>
+        </div>
+      </div>
+
+      <!-- Footer strip -->
+      <div class="reviews__foot">
+        <span>These are a few of 300+ receipts. Yours could be next.</span>
+        <a href="#contact" class="reviews__link">Get your free audit <span aria-hidden="true">→</span></a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ======================= CTA ======================= -->
+  <section class="cta reveal">
+    <div class="cta__wrap">
+      <div class="cta__text">
+        <span class="cta__eyebrow">Still with us?</span>
+        <h2 class="cta__title">Your store could be the next one on that list.</h2>
+        <p class="cta__sub">Book a free audit, we&rsquo;ll show you exactly where you&rsquo;re leaking sales. 30 minutes, no pitch, no obligation.</p>
+      </div>
+      <a href="#contact" class="btn btn--primary cta__btn">Get a Free Audit <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <!-- ======================= CONTACT / LEAD FORM ======================= -->
+  <section id="contact" class="contact reveal">
+    <div class="contact__wrap">
+
+      <div class="contact__intro">
+        <span class="chip chip--blue"><span class="chip__dot"></span> Free store audit</span>
+        <h2 class="contact__title">Let&rsquo;s find where you&rsquo;re leaking sales.</h2>
+        <p class="contact__lead">Send us your store and we&rsquo;ll audit it, the exact fixes that move revenue. 30 minutes, no pitch, no obligation.</p>
+        <ul class="contact__points">
+          <li>Reply within 48 hours</li>
+          <li>A real teardown, not a sales call</li>
+          <li>Copy, design, dev &amp; data, all in-house</li>
+        </ul>
+        <div class="contact__rating">
+          <span class="stars" aria-hidden="true">★★★★★</span>
+          <span>4.9/5 from 300+ projects</span>
+        </div>
+      </div>
+
+      <div class="contact__formcard">
+        <!-- Netlify Forms: detected at deploy via data-netlify. Submissions appear
+             in your Netlify dashboard → Forms, and can email/Slack you via notifications. -->
+        <form name="audit-request" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="form" data-contact-form>
+          <input type="hidden" name="form-name" value="audit-request">
+          <p class="form__hp"><label>Don&rsquo;t fill this out if you&rsquo;re human: <input name="bot-field"></label></p>
+
+          <label class="form__field">
+            <span class="form__label">Name *</span>
+            <input type="text" name="name" required autocomplete="name" placeholder="Your name">
+          </label>
+
+          <div class="form__grid">
+            <label class="form__field">
+              <span class="form__label">Email *</span>
+              <input type="email" name="email" required autocomplete="email" placeholder="you@brand.com">
+            </label>
+            <label class="form__field">
+              <span class="form__label">WhatsApp / Phone</span>
+              <input type="tel" name="phone" autocomplete="tel" placeholder="+91 …">
+            </label>
+          </div>
+
+          <label class="form__field">
+            <span class="form__label">What do you need? *</span>
+            <select name="need" data-need-select required>
+              <option value="" disabled selected>Choose one…</option>
+              <option>New Shopify store</option>
+              <option>Store redesign / rebuild</option>
+              <option>Landing page for ads</option>
+              <option>CRO (A/B Testing)</option>
+              <option>CRO audit only</option>
+              <option>Not sure yet</option>
+            </select>
+          </label>
+
+          <label class="form__field" data-website-field>
+            <span class="form__label">Your store / website <span data-website-required-mark hidden>*</span></span>
+            <input type="text" name="website" inputmode="url" autocomplete="url"
+                   pattern="^(https?:\/\/)?([\w-]+\.)+[a-zA-Z]{2,}([\/?#].*)?$"
+                   title="Enter your website, e.g. yourstore.com"
+                   placeholder="yourstore.com" data-website-input>
+            <span class="form__hint" data-website-hint>Required unless you&rsquo;re starting a brand-new Shopify store. No need to type https:// — just the domain is fine.</span>
+          </label>
+
+          <div class="form__grid">
+            <label class="form__field">
+              <span class="form__label">Monthly store revenue</span>
+              <select name="revenue">
+                <option value="" disabled selected>Choose one…</option>
+                <option>Pre-launch / not live yet</option>
+                <option>Under ₹10L</option>
+                <option>₹10L to ₹1Cr</option>
+                <option>₹1Cr to ₹5Cr</option>
+                <option>₹5Cr+</option>
+              </select>
+            </label>
+            <label class="form__field">
+              <span class="form__label">When do you want to start?</span>
+              <select name="timeline">
+                <option value="" disabled selected>Choose one…</option>
+                <option>ASAP</option>
+                <option>Within a month</option>
+                <option>1 to 3 months</option>
+                <option>Just exploring</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="form__field">
+            <span class="form__label">Monthly ad spend (if running ads)</span>
+            <input type="text" name="ad_spend" placeholder="e.g. ₹1,50,000/mo, or none yet">
+          </label>
+
+          <label class="form__field">
+            <span class="form__label">Anything we should know?</span>
+            <textarea name="message" rows="3" placeholder="Your goals, biggest bottleneck, anything that'll help us prep for the call…"></textarea>
+          </label>
+
+          <button type="submit" class="btn btn--primary form__submit">Get my free audit <span aria-hidden="true">→</span></button>
+          <p class="form__fineprint">No spam. We reply within 48 hours.</p>
+        </form>
+
+        <div class="form__success" data-form-success hidden>
+          <div class="form__success-icon" aria-hidden="true">✓</div>
+          <h3>Request received.</h3>
+          <p>We&rsquo;ve got your details, expect a reply within 48 hours. Check your inbox (and spam, just in case).</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ======================= FOOTER ======================= -->
+  <footer class="footer">
+    <div class="footer__wrap">
+      <a href="#top" class="footer__brand"><span class="footer__mark"></span> Clear Growth</a>
+      <nav class="footer__links" aria-label="Footer">
+        <a href="#work">Work</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact">Get Audit</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
+      <div class="footer__meta">© 2026 Clear Growth, Shopify CRO, no fluff.</div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+# Raw source assets — not part of the deployed site
+# (optimized copies live in assets/img/)
+placeholders/
+website homepage design/
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Zips / exports
+*.zip

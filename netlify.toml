@@ -1,0 +1,39 @@
+# Netlify config — this folder is a standalone static site.
+# Deploy: point Netlify at the `landing/` folder (Base directory = landing,
+# Publish directory = landing) or drag-and-drop this folder into Netlify.
+
+[build]
+  publish = "."
+  command = ""   # no build step — plain static files
+
+# No build step / no fingerprinting, so CSS+JS must revalidate (a cheap 304
+# when unchanged) instead of caching forever and going stale after an edit.
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/assets/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/assets/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# Images rarely change; cache a day. Rename the file if you swap one.
+[[headers]]
+  for = "/assets/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
+# Baseline security headers.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "geolocation=(), microphone=(), camera=()"
