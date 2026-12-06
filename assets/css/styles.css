@@ -1104,8 +1104,14 @@ img { max-width: 100%; }
 .aiads__lead { font-size: 18px; line-height: 1.6; color: rgba(0,0,0,0.78); margin: 0; max-width: 40rem; }
 .aiads__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 28px; margin-top: 32px; }
 .aiads__link { font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; border-bottom: 1.5px solid var(--ink); padding-bottom: 3px; }
-.aiads__facts { list-style: none; display: flex; gap: 28px; padding: 0; margin: 36px 0 0; font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
-.aiads__facts b { display: block; font-family: var(--sans); font-size: 30px; letter-spacing: -0.03em; color: var(--ink); margin-bottom: 2px; }
+.aiads__warn { position: relative; margin-top: 36px; padding: 22px 22px 20px; background: var(--ink); color: #fff; box-shadow: 6px 6px 0 var(--lime); max-width: 34rem; transform: rotate(-0.6deg); }
+.aiads__warn-tag { display: inline-block; font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; background: var(--lime); color: var(--ink); padding: 5px 9px; }
+.aiads__warn-line { margin: 14px 0 6px; font-size: clamp(22px, 5.6vw, 28px); font-weight: 700; line-height: 1.15; letter-spacing: -0.025em; }
+.aiads__warn-line span { color: var(--lime); }
+.aiads__warn-sub { margin: 0; font-family: var(--mono); font-size: 13px; letter-spacing: 0.02em; color: rgba(255,255,255,0.7); }
+.aiads__trust { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 28px; }
+.aiads__trust-label { font-family: var(--mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+.aiads__trust img { height: 30px; width: auto; opacity: 0.85; }
 
 /* Hero slider: 3 columns of muted ad loops, middle one runs the other way.
    Transform-only animation; clips load/play only while visible (page script). */
