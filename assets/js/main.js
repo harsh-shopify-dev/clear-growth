@@ -167,6 +167,8 @@
           : 'Required. No need to type https:// — just the domain is fine, e.g. yourstore.com';
       }
     }
+    // /ai-ads/ links here with ?need=ai-ads so the form opens on the right option
+    if (needSelect && /[?&]need=ai-ads(&|$)/.test(location.search)) needSelect.value = 'AI video ads';
     if (needSelect) {
       needSelect.addEventListener('change', syncWebsiteRequired);
       syncWebsiteRequired();
