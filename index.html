@@ -51,39 +51,40 @@
   <!-- Scroll progress bar -->
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
-  <!-- ======================= PRELOADER (Revenue ticker curtain) ======================= -->
+  <!-- ======================= PRELOADER (conversion engine boot) ======================= -->
   <div class="preloader" id="preloader" aria-hidden="true">
-    <div class="preloader__inner">
-
-      <!-- Top meta row -->
-      <div class="preloader__meta">
-        <span class="meta-brand"><span class="sq"></span> Clear Growth · Live Ledger</span>
-        <span>Session <span id="pl-session">0000</span> · <span id="pl-time">00:00 UTC</span></span>
+    <div class="pl-slats"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i></div>
+    <canvas class="pl-grid" id="pl-grid"></canvas>
+    <div class="pl-scan"></div>
+    <div class="pl-noise"></div>
+    <div class="pl-vignette"></div>
+    <div class="pl-ui">
+      <div class="pl-top">
+        <span class="pl-brand"><span class="sq"></span> Clear Growth / Conversion Engine</span>
+        <span class="pl-session">Session <b id="pl-session">0000</b> · <b id="pl-time">00:00</b></span>
+        <span class="pl-rec">Live</span>
       </div>
 
-      <!-- Center reel -->
-      <div class="preloader__reel">
-        <div class="preloader__eyebrow"><span class="pulse-dot"></span> Revenue printed for clients →</div>
-        <div class="preloader__ticker">
-          <span class="preloader__cur">₹</span><span id="pl-rev">0</span>
+      <div class="pl-center">
+        <div class="pl-formula" id="pl-formula">
+          <span><i>Copy</i></span><span class="op"><i>&times;</i></span><span><i>Design</i></span><span class="op"><i>&times;</i></span><span><i>Data</i></span><span class="op"><i>=</i></span><span class="rev"><i>Revenue.</i></span>
         </div>
-        <div class="preloader__note">Revenue we&rsquo;ve lifted across client rebuilds</div>
-      </div>
-
-      <!-- Bottom progress row -->
-      <div class="preloader__foot">
-        <div class="preloader__progress-row">
-          <div class="mono" id="pl-stage">Auditing revenue leaks</div>
-          <div class="preloader__pct"><span id="pl-pct">0</span><span class="dim">%</span></div>
-        </div>
-        <div class="preloader__bar"><div class="preloader__bar-fill" id="pl-bar"></div></div>
-        <div class="preloader__foot-row">
-          <span>◆ CLEAR GROWTH</span>
-          <span>Est. 2026 · Remote</span>
+        <div class="pl-count" id="pl-count">
+          <span class="pl-num" id="pl-pct" data-n="0">0</span><span class="pl-unit">%</span>
+          <div class="pl-side">Revenue lifted for clients<b>&#8377;<span id="pl-rev">0</span></b></div>
         </div>
       </div>
 
+      <div>
+        <div class="pl-log" id="pl-log" aria-hidden="true"></div>
+        <div class="pl-bar"><i id="pl-bar"></i></div>
+        <div class="pl-bottom">
+          <span id="pl-stage">Booting</span>
+          <span class="pl-skip">Tap to skip</span>
+        </div>
+      </div>
     </div>
+    <div class="pl-flash"></div>
   </div>
 
   <!-- ======================= NAV ======================= -->
@@ -214,72 +215,156 @@
       <div class="wsites__head">
         <span class="wsites__eyebrow"><span class="chip__dot"></span> Recent builds</span>
         <h2 class="wsites__title">Websites we designed &amp; built.</h2>
-        <p class="wsites__sub">Real stores, shipped end-to-end, design, copy, dev &amp; data. Scroll any frame to explore the full page, or view it live.</p>
+        <p class="wsites__sub">Real product pages. On the left, what the brand had. On the right, the page we rebuilt, which is live today. Scroll inside any frame to see the whole page.</p>
       </div>
 
       <div class="wsites__slider" data-slider>
 
-        <figure class="wsite">
-          <div class="wsite__frame">
-            <div class="wsite__bar">
-              <span class="wsite__dots"><i></i><i></i><i></i></span>
-              <span class="wsite__url">kuddi.net</span>
-              <span class="wsite__badge">Kurti label</span>
-            </div>
-            <div class="wsite__shot" data-scroll>
-              <img src="assets/img/sites/kuddi.webp" alt="Kuddi homepage design" width="1000" height="14482" loading="lazy" decoding="async">
-            </div>
-            <div class="wsite__fade" aria-hidden="true"></div>
-            <span class="wsite__hint" aria-hidden="true">Scroll <span class="device__chev">↓</span></span>
+        <article class="wsite wsite--ba" aria-label="Sagar Chudesara: before and after">
+          <div class="wba__info">
+            <span class="wba__count">01 / 03</span>
+            <h3 class="wba__name">Sagar Chudesara</h3>
+            <span class="wba__cat">Author &middot; bestselling novel</span>
+            <p class="wba__was"><b>Before:</b> A stock theme: a long product title, then a wall of text.</p>
+            <p class="wba__nowh">What we changed</p>
+            <ul class="wba__now">
+              <li>Proof first: copies sold, live orders and ratings above the fold</li>
+              <li>Edition picker, gift wrap and a clear Buy Now in one place</li>
+              <li>Reader videos, the author&rsquo;s story and a letter to readers</li>
+            </ul>
+            <a class="wsite__live" href="https://sagarchudesara.com/products/we-are-there-for-each-other-an-intense-love-story-of-4-friends-which-will-take-you-on-a-road-trip-of-a-lifetime-romance-road-trip-friendship-fighting-for-love-travel" target="_blank" rel="noopener noreferrer">See it live <span aria-hidden="true">&#8599;</span></a>
           </div>
-          <figcaption class="wsite__cap">
-            <span class="wsite__capname"><b>Kuddi</b>, kurti brand</span>
-            <a class="wsite__live" href="https://kuddi.net" target="_blank" rel="noopener noreferrer">View live <span aria-hidden="true">↗</span></a>
-          </figcaption>
-        </figure>
+          <div class="wba">
+            <div class="wba__col wba__col--before">
+              <span class="wba__tag wba__tag--before">Before &middot; their old page</span>
+              <div class="wsite__frame wsite__frame--before">
+                <div class="wsite__bar">
+                  <span class="wsite__dots"><i></i><i></i><i></i></span>
+                  <span class="wsite__url">sagarchudesara.com</span>
+                </div>
+                <div class="wsite__shot" data-scroll>
+                  <img src="assets/img/compare/sagar-before.webp" alt="Sagar Chudesara product page before our rebuild" width="860" height="9811" loading="lazy" decoding="async">
+                </div>
+                <div class="wsite__fade" aria-hidden="true"></div>
+                <span class="wsite__hint" aria-hidden="true">Scroll <span class="device__chev">&darr;</span></span>
+              </div>
+            </div>
+            <div class="wba__arrow" aria-hidden="true"><span>&rarr;</span></div>
+            <div class="wba__col wba__col--after">
+              <span class="wba__tag wba__tag--after"><span class="wba__dot"></span>After &middot; our rebuild, live now</span>
+              <div class="wsite__frame wsite__frame--after">
+                <div class="wsite__bar">
+                  <span class="wsite__dots"><i></i><i></i><i></i></span>
+                  <span class="wsite__url">sagarchudesara.com</span>
+                </div>
+                <div class="wsite__shot" data-scroll>
+                  <img src="assets/img/compare/sagar-after.webp" alt="Sagar Chudesara product page after our rebuild, live now" width="860" height="14088" loading="lazy" decoding="async">
+                </div>
+                <div class="wsite__fade" aria-hidden="true"></div>
+                <span class="wsite__hint" aria-hidden="true">Scroll <span class="device__chev">&darr;</span></span>
+              </div>
+            </div>
+          </div>
+        </article>
 
-        <figure class="wsite">
-          <div class="wsite__frame">
-            <div class="wsite__bar">
-              <span class="wsite__dots"><i></i><i></i><i></i></span>
-              <span class="wsite__url">sagarchudesara.com</span>
-              <span class="wsite__badge">Author</span>
-            </div>
-            <div class="wsite__shot" data-scroll>
-              <img src="assets/img/sites/sagarchudesara.webp" alt="Sagar Chudesara author homepage design" width="1000" height="12701" loading="lazy" decoding="async">
-            </div>
-            <div class="wsite__fade" aria-hidden="true"></div>
-            <span class="wsite__hint" aria-hidden="true">Scroll <span class="device__chev">↓</span></span>
+        <article class="wsite wsite--ba" aria-label="GoMints: before and after">
+          <div class="wba__info">
+            <span class="wba__count">02 / 03</span>
+            <h3 class="wba__name">GoMints</h3>
+            <span class="wba__cat">Functional mints &middot; energy &amp; sleep</span>
+            <p class="wba__was"><b>Before:</b> A long product name, closed tabs and banner images stacked one after another.</p>
+            <p class="wba__nowh">What we changed</p>
+            <ul class="wba__now">
+              <li>Leads with the benefit: focus in a mint, no jitters, no crash</li>
+              <li>Flavour and pack picker with the per-mint price and savings</li>
+              <li>What&rsquo;s inside, mint vs coffee, reviews and FAQs, in buying order</li>
+            </ul>
+            <a class="wsite__live" href="https://gomints.in/products/go-mints-energy-focus-mints-for-sustained-energy-quick-brain-boost" target="_blank" rel="noopener noreferrer">See it live <span aria-hidden="true">&#8599;</span></a>
           </div>
-          <figcaption class="wsite__cap">
-            <span class="wsite__capname"><b>Sagar Chudesara</b>, author</span>
-            <a class="wsite__live" href="https://sagarchudesara.com" target="_blank" rel="noopener noreferrer">View live <span aria-hidden="true">↗</span></a>
-          </figcaption>
-        </figure>
+          <div class="wba">
+            <div class="wba__col wba__col--before">
+              <span class="wba__tag wba__tag--before">Before &middot; their old page</span>
+              <div class="wsite__frame wsite__frame--before">
+                <div class="wsite__bar">
+                  <span class="wsite__dots"><i></i><i></i><i></i></span>
+                  <span class="wsite__url">gomints.in</span>
+                </div>
+                <div class="wsite__shot" data-scroll>
+                  <img src="assets/img/compare/gomints-before.webp" alt="GoMints product page before our rebuild" width="860" height="13453" loading="lazy" decoding="async">
+                </div>
+                <div class="wsite__fade" aria-hidden="true"></div>
+                <span class="wsite__hint" aria-hidden="true">Scroll <span class="device__chev">&darr;</span></span>
+              </div>
+            </div>
+            <div class="wba__arrow" aria-hidden="true"><span>&rarr;</span></div>
+            <div class="wba__col wba__col--after">
+              <span class="wba__tag wba__tag--after"><span class="wba__dot"></span>After &middot; our rebuild, live now</span>
+              <div class="wsite__frame wsite__frame--after">
+                <div class="wsite__bar">
+                  <span class="wsite__dots"><i></i><i></i><i></i></span>
+                  <span class="wsite__url">gomints.in</span>
+                </div>
+                <div class="wsite__shot" data-scroll>
+                  <img src="assets/img/compare/gomints-after.webp" alt="GoMints product page after our rebuild, live now" width="860" height="12590" loading="lazy" decoding="async">
+                </div>
+                <div class="wsite__fade" aria-hidden="true"></div>
+                <span class="wsite__hint" aria-hidden="true">Scroll <span class="device__chev">&darr;</span></span>
+              </div>
+            </div>
+          </div>
+        </article>
 
-        <figure class="wsite">
-          <div class="wsite__frame">
-            <div class="wsite__bar">
-              <span class="wsite__dots"><i></i><i></i><i></i></span>
-              <span class="wsite__url">supersenior.in</span>
-              <span class="wsite__badge">Brain-workout book</span>
-            </div>
-            <div class="wsite__shot" data-scroll>
-              <img src="assets/img/sites/supersenior.webp" alt="Super Senior homepage design" width="1000" height="12701" loading="lazy" decoding="async">
-            </div>
-            <div class="wsite__fade" aria-hidden="true"></div>
-            <span class="wsite__hint" aria-hidden="true">Scroll <span class="device__chev">↓</span></span>
+        <article class="wsite wsite--ba" aria-label="Super Senior: before and after">
+          <div class="wba__info">
+            <span class="wba__count">03 / 03</span>
+            <h3 class="wba__name">Super Senior</h3>
+            <span class="wba__cat">Brain-workout book &middot; 50+</span>
+            <p class="wba__was"><b>Before:</b> A plain page: price, two buttons, then paragraphs of text.</p>
+            <p class="wba__nowh">What we changed</p>
+            <ul class="wba__now">
+              <li>Sells the habit: a 10-minute daily routine for a sharper mind</li>
+              <li>Price shown next to classes and apps, discount at the buy button</li>
+              <li>Customer videos, a side-by-side with puzzle books, what&rsquo;s inside</li>
+            </ul>
+            <a class="wsite__live" href="https://supersenior.in/products/super-senior-nostalgia-brain-game-book" target="_blank" rel="noopener noreferrer">See it live <span aria-hidden="true">&#8599;</span></a>
           </div>
-          <figcaption class="wsite__cap">
-            <span class="wsite__capname"><b>Super Senior</b>, brain-workout book</span>
-            <a class="wsite__live" href="https://supersenior.in" target="_blank" rel="noopener noreferrer">View live <span aria-hidden="true">↗</span></a>
-          </figcaption>
-        </figure>
+          <div class="wba">
+            <div class="wba__col wba__col--before">
+              <span class="wba__tag wba__tag--before">Before &middot; their old page</span>
+              <div class="wsite__frame wsite__frame--before">
+                <div class="wsite__bar">
+                  <span class="wsite__dots"><i></i><i></i><i></i></span>
+                  <span class="wsite__url">supersenior.in</span>
+                </div>
+                <div class="wsite__shot" data-scroll>
+                  <img src="assets/img/compare/supersenior-before.webp" alt="Super Senior product page before our rebuild" width="860" height="10058" loading="lazy" decoding="async">
+                </div>
+                <div class="wsite__fade" aria-hidden="true"></div>
+                <span class="wsite__hint" aria-hidden="true">Scroll <span class="device__chev">&darr;</span></span>
+              </div>
+            </div>
+            <div class="wba__arrow" aria-hidden="true"><span>&rarr;</span></div>
+            <div class="wba__col wba__col--after">
+              <span class="wba__tag wba__tag--after"><span class="wba__dot"></span>After &middot; our rebuild, live now</span>
+              <div class="wsite__frame wsite__frame--after">
+                <div class="wsite__bar">
+                  <span class="wsite__dots"><i></i><i></i><i></i></span>
+                  <span class="wsite__url">supersenior.in</span>
+                </div>
+                <div class="wsite__shot" data-scroll>
+                  <img src="assets/img/compare/supersenior-after.webp" alt="Super Senior product page after our rebuild, live now" width="704" height="15981" loading="lazy" decoding="async">
+                </div>
+                <div class="wsite__fade" aria-hidden="true"></div>
+                <span class="wsite__hint" aria-hidden="true">Scroll <span class="device__chev">&darr;</span></span>
+              </div>
+            </div>
+          </div>
+        </article>
 
       </div>
 
       <div class="wsites__controls">
-        <span class="reviews__swipe">Scroll a site · swipe to browse</span>
+        <span class="reviews__swipe">Swipe for the next brand</span>
         <div class="reviews__arrows">
           <button class="slider__btn" type="button" data-slider-prev aria-label="Previous website">&larr;</button>
           <button class="slider__btn" type="button" data-slider-next aria-label="Next website">&rarr;</button>
@@ -371,11 +456,18 @@
       <!-- Eyebrow row -->
       <div class="case__eyebrow">
         <span class="chip chip--blue">
-          <span class="chip__dot"></span> Featured Case Study
+          <span class="chip__dot"></span> Featured Case Studies
         </span>
-        <span class="case__index">01 / 05 &nbsp;·&nbsp; Author &amp; Fiction</span>
+        <span class="case__index" id="case-index">01 / 03 &nbsp;·&nbsp; Author &amp; Fiction</span>
       </div>
 
+      <div class="casetabs" role="tablist" aria-label="Case studies">
+        <button class="casetab is-on" type="button" role="tab" id="casetab-sagar" aria-controls="case-sagar" aria-selected="true" data-index="01 / 03 &nbsp;·&nbsp; Author &amp; Fiction">Sagar Chudesara</button>
+        <button class="casetab" type="button" role="tab" id="casetab-gomints" aria-controls="case-gomints" aria-selected="false" data-index="02 / 03 &nbsp;·&nbsp; Functional mints">GoMints</button>
+        <button class="casetab" type="button" role="tab" id="casetab-supersenior" aria-controls="case-supersenior" aria-selected="false" data-index="03 / 03 &nbsp;·&nbsp; Brain-workout book">Super Senior</button>
+      </div>
+
+      <div class="casepane" id="case-sagar" role="tabpanel" aria-labelledby="casetab-sagar">
       <!-- Headline + intro -->
       <div class="case__intro">
         <div class="case__intro-main">
@@ -412,9 +504,9 @@
                 <div class="device__addr"><span class="device__lock">🔒</span><span class="device__url">sagarchudesara.com</span><span class="device__reload">⟳</span></div>
               </div>
               <div class="device__screen" data-scroll>
-                <img class="device__img" src="assets/img/before-mobile.webp"
+                <img class="device__img" src="assets/img/compare/sagar-before.webp"
                      alt="sagarchudesara.com product page, before the rebuild"
-                     width="1080" height="10755" loading="lazy" decoding="async">
+                     width="860" height="9811" loading="lazy" decoding="async">
                 <div class="device__end" aria-hidden="true"></div>
               </div>
             </div>
@@ -444,9 +536,9 @@
                 <div class="device__addr"><span class="device__lock">🔒</span><span class="device__url">sagarchudesara.com</span><span class="device__reload">⟳</span></div>
               </div>
               <div class="device__screen" data-scroll>
-                <img class="device__img" src="assets/img/after-mobile.webp"
+                <img class="device__img" src="assets/img/compare/sagar-after.webp"
                      alt="sagarchudesara.com product page, after the rebuild"
-                     width="1082" height="15721" loading="lazy" decoding="async">
+                     width="860" height="14088" loading="lazy" decoding="async">
                 <div class="device__end" aria-hidden="true"></div>
               </div>
             </div>
@@ -477,6 +569,162 @@
             Read full case study <span aria-hidden="true">→</span>
           </a>
         </div>
+      </div>
+
+      </div>
+
+      <div class="casepane" id="case-gomints" role="tabpanel" aria-labelledby="casetab-gomints" hidden>
+      <div class="case__intro">
+        <div class="case__intro-main">
+          <div class="case__client">GoMints, Energy + Focus mints</div>
+          <h2 class="case__title">We rebuilt their product page around the reason to buy.</h2>
+        </div>
+        <p class="case__intro-body">The old page opened with a long product name and a stack of closed tabs. The rebuild leads with the benefit, puts flavour and pack choice right under it with the per-mint price, then answers every doubt in order: what&rsquo;s inside, how it beats coffee, real reviews and FAQs.</p>
+      </div>
+
+      <div class="case__compare">
+        <figure class="device">
+          <figcaption class="device__cap">
+            <span class="device__cap-tag device__cap-tag--before">Before</span>
+            <span class="device__cap-sub">The leaky original</span>
+          </figcaption>
+          <div class="device__phone">
+            <div class="device__inner">
+              <div class="device__chrome">
+                <div class="device__status">
+                  <span class="device__time">9:41</span>
+                  <span class="device__island"></span>
+                  <span class="device__batt"></span>
+                </div>
+                <div class="device__addr"><span class="device__lock">🔒</span><span class="device__url">gomints.in</span><span class="device__reload">⟳</span></div>
+              </div>
+              <div class="device__screen" data-scroll>
+                <img class="device__img" src="assets/img/compare/gomints-before.webp"
+                     alt="gomints.in product page, before the rebuild"
+                     width="860" height="13453" loading="lazy" decoding="async">
+                <div class="device__end" aria-hidden="true"></div>
+              </div>
+            </div>
+            <div class="device__glare" aria-hidden="true"></div>
+            <div class="device__fade" aria-hidden="true"></div>
+            <span class="device__hint" aria-hidden="true">Scroll <span class="device__chev">↓</span></span>
+          </div>
+        </figure>
+
+        <div class="case__arrow" aria-hidden="true"><span>→</span></div>
+
+        <figure class="device">
+          <figcaption class="device__cap">
+            <span class="device__cap-tag device__cap-tag--after">After</span>
+            <span class="device__cap-sub">The rebuild that converts</span>
+          </figcaption>
+          <div class="device__phone">
+            <div class="device__inner">
+              <div class="device__chrome">
+                <div class="device__status">
+                  <span class="device__time">9:41</span>
+                  <span class="device__island"></span>
+                  <span class="device__batt"></span>
+                </div>
+                <div class="device__addr"><span class="device__lock">🔒</span><span class="device__url">gomints.in</span><span class="device__reload">⟳</span></div>
+              </div>
+              <div class="device__screen" data-scroll>
+                <img class="device__img" src="assets/img/compare/gomints-after.webp"
+                     alt="gomints.in product page, after the rebuild"
+                     width="860" height="12590" loading="lazy" decoding="async">
+                <div class="device__end" aria-hidden="true"></div>
+              </div>
+            </div>
+            <div class="device__glare" aria-hidden="true"></div>
+            <div class="device__fade device__fade--after" aria-hidden="true"></div>
+            <span class="device__hint" aria-hidden="true">Scroll <span class="device__chev">↓</span></span>
+          </div>
+        </figure>
+
+      </div>
+      <div class="case__stats case__stats--cta">
+        <div class="case__stat-cta">
+          <a href="#contact" class="btn btn--primary">Get the same audit for your page <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+
+      </div>
+
+      <div class="casepane" id="case-supersenior" role="tabpanel" aria-labelledby="casetab-supersenior" hidden>
+      <div class="case__intro">
+        <div class="case__intro-main">
+          <div class="case__client">Super Senior, Daily Brain Workbook</div>
+          <h2 class="case__title">From a plain product page to one that sells the habit.</h2>
+        </div>
+        <p class="case__intro-body">The old page was a wall of text after the price. The rebuild sells a 10-minute daily habit: what it costs next to classes and apps, the discount right at the buy button, customer videos, a side-by-side with generic puzzle books, and what&rsquo;s inside the book.</p>
+      </div>
+
+      <div class="case__compare">
+        <figure class="device">
+          <figcaption class="device__cap">
+            <span class="device__cap-tag device__cap-tag--before">Before</span>
+            <span class="device__cap-sub">The leaky original</span>
+          </figcaption>
+          <div class="device__phone">
+            <div class="device__inner">
+              <div class="device__chrome">
+                <div class="device__status">
+                  <span class="device__time">9:41</span>
+                  <span class="device__island"></span>
+                  <span class="device__batt"></span>
+                </div>
+                <div class="device__addr"><span class="device__lock">🔒</span><span class="device__url">supersenior.in</span><span class="device__reload">⟳</span></div>
+              </div>
+              <div class="device__screen" data-scroll>
+                <img class="device__img" src="assets/img/compare/supersenior-before.webp"
+                     alt="supersenior.in product page, before the rebuild"
+                     width="860" height="10058" loading="lazy" decoding="async">
+                <div class="device__end" aria-hidden="true"></div>
+              </div>
+            </div>
+            <div class="device__glare" aria-hidden="true"></div>
+            <div class="device__fade" aria-hidden="true"></div>
+            <span class="device__hint" aria-hidden="true">Scroll <span class="device__chev">↓</span></span>
+          </div>
+        </figure>
+
+        <div class="case__arrow" aria-hidden="true"><span>→</span></div>
+
+        <figure class="device">
+          <figcaption class="device__cap">
+            <span class="device__cap-tag device__cap-tag--after">After</span>
+            <span class="device__cap-sub">The rebuild that converts</span>
+          </figcaption>
+          <div class="device__phone">
+            <div class="device__inner">
+              <div class="device__chrome">
+                <div class="device__status">
+                  <span class="device__time">9:41</span>
+                  <span class="device__island"></span>
+                  <span class="device__batt"></span>
+                </div>
+                <div class="device__addr"><span class="device__lock">🔒</span><span class="device__url">supersenior.in</span><span class="device__reload">⟳</span></div>
+              </div>
+              <div class="device__screen" data-scroll>
+                <img class="device__img" src="assets/img/compare/supersenior-after.webp"
+                     alt="supersenior.in product page, after the rebuild"
+                     width="704" height="15981" loading="lazy" decoding="async">
+                <div class="device__end" aria-hidden="true"></div>
+              </div>
+            </div>
+            <div class="device__glare" aria-hidden="true"></div>
+            <div class="device__fade device__fade--after" aria-hidden="true"></div>
+            <span class="device__hint" aria-hidden="true">Scroll <span class="device__chev">↓</span></span>
+          </div>
+        </figure>
+
+      </div>
+      <div class="case__stats case__stats--cta">
+        <div class="case__stat-cta">
+          <a href="#contact" class="btn btn--primary">Get the same audit for your page <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+
       </div>
 
     </div>
