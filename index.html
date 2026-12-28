@@ -51,7 +51,7 @@
   <!-- Scroll progress bar -->
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
-  <!-- ======================= PRELOADER (revenue odometer + two-layer curtain) ======================= -->
+  <!-- ======================= PRELOADER (revenue odometer, pure CSS timing) ======================= -->
   <div class="preloader" id="preloader" aria-hidden="true">
     <div class="pl-ink"></div>
     <div class="pl-panel">
@@ -63,20 +63,31 @@
 
         <div class="pl-center">
           <div class="pl-eyebrow"><span class="pulse-dot"></span> Revenue lifted for clients</div>
-          <div class="pl-ticker"><span class="pl-cur">&#8377;</span><span class="pl-odo" id="pl-odo">184,000,000</span></div>
-          <div class="pl-stage-wrap"><span class="pl-stage" id="pl-stage">Auditing revenue leaks</span></div>
+          <div class="pl-ticker" aria-label="&#8377;18,40,00,000"><span class="pl-cur">&#8377;</span><span class="pl-odo"><span class="pl-d" style="--d:1;--i:0"><span><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></span></span><span class="pl-d" style="--d:8;--i:1"><span><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></span></span><span class="pl-sep">,</span><span class="pl-d" style="--d:4;--i:2"><span><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></span></span><span class="pl-d" style="--d:0;--i:3"><span><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></span></span><span class="pl-sep">,</span><span class="pl-d" style="--d:0;--i:4"><span><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></span></span><span class="pl-d" style="--d:0;--i:5"><span><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></span></span><span class="pl-sep">,</span><span class="pl-d" style="--d:0;--i:6"><span><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></span></span><span class="pl-d" style="--d:0;--i:7"><span><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></span></span><span class="pl-d" style="--d:0;--i:8"><span><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>0</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i></span></span></span></div>
+          <div class="pl-stage-wrap"><div class="pl-stages"><span>Auditing revenue leaks</span><span>Wiring GA4 + Clarity</span><span>Rewriting the product page</span><span>Shipping to production</span><span>Ready to convert</span></div></div>
         </div>
 
         <div class="pl-foot">
-          <div class="pl-bar"><i id="pl-bar"></i></div>
+          <div class="pl-bar"><i></i></div>
           <div class="pl-foot-row">
-            <span class="pl-pct"><span id="pl-pct">0</span>%</span>
+            <span>&#9670; Clear Growth</span>
             <span class="pl-skip">Tap to skip</span>
           </div>
         </div>
       </div>
     </div>
   </div>
+  <script>
+    /* Runs while the page parses: skip the intro on repeat visits, mark it seen. */
+    (function () {
+      var p = document.getElementById('preloader');
+      try {
+        if (sessionStorage.getItem('cg-seen-intro') === '1') p.className += ' is-gone';
+        else sessionStorage.setItem('cg-seen-intro', '1');
+      } catch (e) {}
+      p.addEventListener('click', function () { p.className += ' is-skip'; setTimeout(function () { p.className += ' is-gone'; }, 350); });
+    })();
+  </script>
 
   <!-- ======================= NAV ======================= -->
   <nav class="nav">

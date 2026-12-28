@@ -9,95 +9,13 @@
   var reduce = window.matchMedia &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* -------------------- Preloader: revenue odometer -------------------- */
+  /* -------------------- Preloader -------------------- */
+  /* Timing lives in CSS (see styles.css); this only fills in the session line. */
   (function () {
-    var pre = document.getElementById('preloader');
-    if (!pre) return;
-    var $ = function (id) { return document.getElementById(id); };
-    var elOdo = $('pl-odo'), elPct = $('pl-pct'), elBar = $('pl-bar'), elStage = $('pl-stage');
-
-    var REV_TARGET = 184000000; // same figure the site already shows
-    var DUR = 1900;             // ms until the curtain lifts
-
-    if ($('pl-session')) $('pl-session').textContent = String(Math.floor(1000 + Math.random() * 8999));
-    if ($('pl-time')) $('pl-time').textContent = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
-
-    var seen = false;
-    try { seen = sessionStorage.getItem('cg-seen-intro') === '1'; } catch (e) {}
-    if (seen || reduce) { pre.classList.add('is-open', 'is-gone'); return; }
-
-    // Build the odometer: each digit is a strip of 0-9 x3 that rolls to its final place.
-    var text = REV_TARGET.toLocaleString('en-IN'), strips = [], di = 0;
-    elOdo.textContent = '';
-    for (var c = 0; c < text.length; c++) {
-      var ch = text.charAt(c);
-      if (!/\d/.test(ch)) {
-        var sep = document.createElement('span'); sep.className = 'pl-sep'; sep.textContent = ch;
-        elOdo.appendChild(sep); continue;
-      }
-      var box = document.createElement('span'); box.className = 'pl-d';
-      var strip = document.createElement('span');
-      var html = '';
-      for (var k = 0; k < 30; k++) html += '<i>' + (k % 10) + '</i>';
-      strip.innerHTML = html;
-      box.appendChild(strip); elOdo.appendChild(box);
-      strips.push({ el: strip, d: +ch });
-      di++;
-    }
-    // Digits roll from the same clock as the bar, left to right in a slight wave,
-    // so every digit lands exactly when the bar reaches 100%.
-    var LAG = 0.035, SPAN = 1 - LAG * (strips.length - 1);
-    function roll(t) {
-      strips.forEach(function (s, i) {
-        var u = Math.max(0, Math.min(1, (t - i * LAG) / SPAN));
-        var e = 1 - Math.pow(1 - u, 3);
-        s.el.style.transform = 'translateY(' + (-(20 + s.d) * e).toFixed(3) + 'em)';
-      });
-    }
-    roll(0);
-
-    var STAGES = [[0, 'Auditing revenue leaks'], [30, 'Wiring GA4 + Clarity'], [58, 'Rewriting the product page'], [84, 'Shipping to production'], [100, 'Ready to convert']];
-    var stageIdx = 0;
-    function setStage(p) {
-      var i = stageIdx;
-      while (i + 1 < STAGES.length && p >= STAGES[i + 1][0]) i++;
-      if (i === stageIdx) return;
-      stageIdx = i;
-      elStage.textContent = STAGES[i][1];
-      elStage.classList.remove('is-in'); void elStage.offsetWidth; elStage.classList.add('is-in');
-    }
-
-    function setP(p) {
-      p = Math.max(0, Math.min(100, Math.round(p)));
-      elPct.textContent = p;
-      elBar.style.width = p + '%';
-      setStage(p);
-    }
-
-    var done = false;
-    function finish() {
-      if (done) return; done = true;
-      setP(100);
-      roll(1);
-      pre.classList.add('is-done');
-      try { sessionStorage.setItem('cg-seen-intro', '1'); } catch (e) {}
-      setTimeout(function () {
-        pre.classList.add('is-open');
-        setTimeout(function () { pre.classList.add('is-gone'); }, 1250);
-      }, 420);
-    }
-
-    pre.addEventListener('click', finish);
-    var start = performance.now();
-    (function loop(now) {
-      if (done) return;
-      var t = Math.min(1, (now - start) / DUR);
-      setP((1 - Math.pow(1 - t, 2.2)) * 100);
-      roll(t);
-      if (t >= 1) finish(); else requestAnimationFrame(loop);
-    })(start);
+    var s = document.getElementById('pl-session'), t = document.getElementById('pl-time');
+    if (s) s.textContent = String(Math.floor(1000 + Math.random() * 8999));
+    if (t) t.textContent = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
   })();
-
   /* -------------------- Scroll progress bar -------------------- */
   var prog = document.getElementById('scroll-progress');
   var ticking = false;
