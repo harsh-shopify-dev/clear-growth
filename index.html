@@ -51,40 +51,31 @@
   <!-- Scroll progress bar -->
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
-  <!-- ======================= PRELOADER (conversion engine boot) ======================= -->
+  <!-- ======================= PRELOADER (revenue odometer + two-layer curtain) ======================= -->
   <div class="preloader" id="preloader" aria-hidden="true">
-    <div class="pl-slats"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i></div>
-    <canvas class="pl-grid" id="pl-grid"></canvas>
-    <div class="pl-scan"></div>
-    <div class="pl-noise"></div>
-    <div class="pl-vignette"></div>
-    <div class="pl-ui">
-      <div class="pl-top">
-        <span class="pl-brand"><span class="sq"></span> Clear Growth / Conversion Engine</span>
-        <span class="pl-session">Session <b id="pl-session">0000</b> · <b id="pl-time">00:00</b></span>
-        <span class="pl-rec">Live</span>
-      </div>
-
-      <div class="pl-center">
-        <div class="pl-formula" id="pl-formula">
-          <span><i>Copy</i></span><span class="op"><i>&times;</i></span><span><i>Design</i></span><span class="op"><i>&times;</i></span><span><i>Data</i></span><span class="op"><i>=</i></span><span class="rev"><i>Revenue.</i></span>
+    <div class="pl-ink"></div>
+    <div class="pl-panel">
+      <div class="pl-inner">
+        <div class="pl-top">
+          <span class="pl-brand"><span class="sq"></span> Clear Growth</span>
+          <span class="pl-session">Session <b id="pl-session">0000</b> &middot; <b id="pl-time">00:00</b></span>
         </div>
-        <div class="pl-count" id="pl-count">
-          <span class="pl-num" id="pl-pct" data-n="0">0</span><span class="pl-unit">%</span>
-          <div class="pl-side">Revenue lifted for clients<b>&#8377;<span id="pl-rev">0</span></b></div>
-        </div>
-      </div>
 
-      <div>
-        <div class="pl-log" id="pl-log" aria-hidden="true"></div>
-        <div class="pl-bar"><i id="pl-bar"></i></div>
-        <div class="pl-bottom">
-          <span id="pl-stage">Booting</span>
-          <span class="pl-skip">Tap to skip</span>
+        <div class="pl-center">
+          <div class="pl-eyebrow"><span class="pulse-dot"></span> Revenue lifted for clients</div>
+          <div class="pl-ticker"><span class="pl-cur">&#8377;</span><span class="pl-odo" id="pl-odo">184,000,000</span></div>
+          <div class="pl-stage-wrap"><span class="pl-stage" id="pl-stage">Auditing revenue leaks</span></div>
+        </div>
+
+        <div class="pl-foot">
+          <div class="pl-bar"><i id="pl-bar"></i></div>
+          <div class="pl-foot-row">
+            <span class="pl-pct"><span id="pl-pct">0</span>%</span>
+            <span class="pl-skip">Tap to skip</span>
+          </div>
         </div>
       </div>
     </div>
-    <div class="pl-flash"></div>
   </div>
 
   <!-- ======================= NAV ======================= -->
