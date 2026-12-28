@@ -78,14 +78,23 @@
     </div>
   </div>
   <script>
-    /* Runs while the page parses: skip the intro on repeat visits, mark it seen. */
+    /* Runs while the page parses: digits spin until the site has loaded
+       (at least 1.8s, at most 7s), then lock in and the curtain lifts. */
     (function () {
-      var p = document.getElementById('preloader');
+      var p = document.getElementById('preloader'), t0 = Date.now(), landed = false;
+      function add(c) { p.className += ' ' + c; }
       try {
-        if (sessionStorage.getItem('cg-seen-intro') === '1') p.className += ' is-gone';
-        else sessionStorage.setItem('cg-seen-intro', '1');
+        if (sessionStorage.getItem('cg-seen-intro') === '1') { add('is-gone'); return; }
+        sessionStorage.setItem('cg-seen-intro', '1');
       } catch (e) {}
-      p.addEventListener('click', function () { p.className += ' is-skip'; setTimeout(function () { p.className += ' is-gone'; }, 350); });
+      function land() {
+        if (landed) return; landed = true;
+        add('is-land');
+        setTimeout(function () { add('is-gone'); }, 2300);
+      }
+      window.addEventListener('load', function () { setTimeout(land, Math.max(0, 1800 - (Date.now() - t0))); });
+      setTimeout(land, 7000);
+      p.addEventListener('click', function () { add('is-skip'); setTimeout(function () { add('is-gone'); }, 350); });
     })();
   </script>
 
